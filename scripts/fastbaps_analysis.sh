@@ -13,7 +13,7 @@
 #SBATCH --account=pi-jkoc
 
 module load miniconda3
-source "$(dirname "$0")/../config.sh"
+: "${PROJECT_ROOT:?PROJECT_ROOT is not set. Run: source config.sh before sbatch}"
 conda activate "$ALIGNMENT_ENV"
 
-Rscript "$(dirname "$0")/fastbaps_analysis.R"
+Rscript "$REPO_DIR/scripts/fastbaps_analysis.R"

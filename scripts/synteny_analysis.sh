@@ -13,7 +13,7 @@
 #SBATCH --account=pi-jkoc
 
 module load miniconda3
-source "$(dirname "$0")/../config.sh"
+: "${PROJECT_ROOT:?PROJECT_ROOT is not set. Run: source config.sh before sbatch}"
 conda activate "$COREKABURRA_ENV"
 export PYTHONNOUSERSITE=1
 

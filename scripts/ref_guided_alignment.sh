@@ -8,7 +8,7 @@
 #SBATCH --mem=4G
 #SBATCH --cpus-per-task=1
 
-source "$(dirname "$0")/../config.sh"
+: "${PROJECT_ROOT:?PROJECT_ROOT is not set. Run: source config.sh before sbatch}"
 cd "$PROJECT_ROOT/panaroo_results"
 
 # Safety check: Make sure task ID is within file list bounds
@@ -42,5 +42,5 @@ module load miniconda3
 conda activate "$ALIGNMENT_ENV"
 
 # Run the alignment script
-python "$(dirname "$0")/ref_guided_alignment.py" \    
-	"$input_file" "$aa_aligned" "$dna_output"
+python "$REPO_DIR/scripts/ref_guided_alignment.py" \
+       "$input_file" "$aa_aligned" "$dna_output"

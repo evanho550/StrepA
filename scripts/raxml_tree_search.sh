@@ -11,7 +11,7 @@
 #SBATCH --account=pi-jkoc
 
 module load raxml-ng/1.2.0
-source "$(dirname "$0")/../config.sh"
+: "${PROJECT_ROOT:?PROJECT_ROOT is not set. Run: source config.sh before sbatch}"
 
 OUT="$RAXML_RESULTS_DIR"
 

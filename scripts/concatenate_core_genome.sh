@@ -8,12 +8,12 @@
 
 # Activate environment
 module load miniconda3
-source "$(dirname "$0")/../config.sh"
+: "${PROJECT_ROOT:?PROJECT_ROOT is not set. Run: source config.sh before sbatch}"
 conda activate "$ALIGNMENT_ENV"
 
 PANAROO_DIR="$PANAROO_RESULTS_DIR"
 
-python "$(dirname "$0")/concatenate_core_genome.py" \
+python "$REPO_DIR/scripts/concatenate_core_genome.py" \    
     -o ${PANAROO_DIR} \
     --filtered-core ${PANAROO_DIR}/ref_guided_DNA_alignments \
     --core_threshold 0.95 \

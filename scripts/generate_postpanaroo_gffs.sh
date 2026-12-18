@@ -13,11 +13,11 @@
 #SBATCH --account=pi-jkoc
 
 set -euo pipefail
-source "$(dirname "$0")/../config.sh"
+: "${PROJECT_ROOT:?PROJECT_ROOT is not set. Run: source config.sh before sbatch}"
 
 INPUT_DIR="$POSTPANAROO_INPUT_DIR"
 PANAROO_OUT="$PANAROO_RESULTS_DIR"
-SCRIPT="$(dirname "$0")/generate_postpanaroo_gff_files.py"
+SCRIPT="$REPO_DIR/scripts/generate_postpanaroo_gff_files.py"
 
 echo "======================================="
 echo "Starting custom Panaroo GFF generation"

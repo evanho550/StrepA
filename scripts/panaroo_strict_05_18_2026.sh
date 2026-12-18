@@ -7,7 +7,7 @@
 #SBATCH --mem=40G                    # Allocated 20 G memory
 #SBATCH --nodes=1
 module load panaroo
-source "$(dirname "$0")/../config.sh"
+: "${PROJECT_ROOT:?PROJECT_ROOT is not set. Run: source config.sh before sbatch}"
 cd "$PROJECT_ROOT/converted_gffs"
 mash_database="$MASH_DB"
 panaroo -i *.gff -o "$PANAROO_RESULTS_DIR" --clean-mode strict -f 0.9 -a pan --aligner none -t 1 --remove-invalid-genes
