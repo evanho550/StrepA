@@ -13,6 +13,9 @@
 #SBATCH --mem=20G
 
 : "${PROJECT_ROOT:?PROJECT_ROOT is not set. Run: source config.sh before sbatch}"
+# NOTE: the --array line above is the set of replicate IDs submitted in this particular run.
+# 200 bootstrap replicates were run in total: IDs 1-100 with this script, IDs 101-200 with the same script using --array=101-200%8.
+# Replicates that hit the time limit were resubmitted with a longer --time.
 # ── Paths ────────────────────────────────────────────────────────────────────
 RESULTS="$RAXML_RESULTS_DIR"
 MSA=${RESULTS}/core_genome_dedup_parse.raxml.rba
