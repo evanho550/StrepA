@@ -24,6 +24,8 @@ from datetime import datetime
 from pathlib import Path
 
 # ---- Paths (adjust BASE if running outside the standard project layout) ----
+# NOTE: this copy is set for the 4-gene rerun (cleaned_fastas/filtered -> alignment_xmls_filtered).
+# The main run (4,469 genes) used CLEAN_DIR = BASE / "cleaned_fastas" and XML_DIR = ML_DIR / "alignment_xmls".
 BASE = Path(os.environ["GENOMEGAMAP_DIR"])
 CLEAN_DIR = BASE / "cleaned_fastas" / "filtered"
 ML_DIR = BASE / "ml_estimation"

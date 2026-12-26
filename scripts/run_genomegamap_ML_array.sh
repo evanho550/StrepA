@@ -15,6 +15,9 @@
 # ---- Load GenomegaMap ----
 module load gcat
 
+# NOTE: this copy is set for the 4-gene rerun (--array=0-3, alignment_xmls_filtered -> alignment_MLs_filtered).
+# The main run used XML_DIR=.../ml_estimation/alignment_xmls, OUT_DIR=.../ml_estimation/alignment_MLs,
+# and was submitted with: sbatch --array=0-$((N-1))
 # ---- Paths (absolute, so script works from any directory) ----
 XML_DIR="$GENOMEGAMAP_DIR/ml_estimation/alignment_xmls_filtered"
 OUT_DIR="$GENOMEGAMAP_DIR/ml_estimation/alignment_MLs_filtered"
